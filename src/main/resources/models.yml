@@ -1,0 +1,5 @@
+# 精确模型名称 -> 冲突类别。未配置时按文件类型推断。
+# body/head/chest/legs/feet/back/weapon 每类只取优先级最高的一件。
+# effect 可叠加，数量由 selection.max-effects 控制。
+# 使用 "独立类别" 可以让特殊模型不与已有类别冲突。
+categories: {}

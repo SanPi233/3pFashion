@@ -1,0 +1,6 @@
+# 相对路径从 plugins/3pFashion 计算，也可填本机绝对路径。只读原目录。
+directory: '../DragonArmourers'
+# 相对路径从上面的 directory 计算。旧库位于其他位置时在此填绝对路径。
+models: 'skin-library'
+# 仅在执行 /fashion migrate check 后生成报告，应用需要核对方案号。
+# 不读取旧 config.yml 的授权、连接设置或玩家数据库。

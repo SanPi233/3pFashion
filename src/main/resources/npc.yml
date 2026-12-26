@@ -1,0 +1,17 @@
+# 可选 Citizens 规则，优先顺序为显式 UUID、npcs 数字 ID、names 名称、entities.yml。
+# names:
+#   '接待员':
+#     model: 'AuroraCrown'
+#     greeting:
+#       enabled: true
+#       animation: greet
+#       enter-distance: 4
+#       leave-distance: 6
+#       cooldown: 60
+#       face-player: true
+#       require-line-of-sight: true
+#     interaction:
+#       right-click: nod
+#       goodbye: bow
+names: {}
+npcs: {}

@@ -1,0 +1,22 @@
+name: 3pFashion
+version: 0.10.0
+api-version: '1.13'
+main: sanpi.fashion.FashionPlugin
+softdepend: [ILOCore, Citizens, ItemBind, PlayerPoints]
+commands:
+  fashion:
+    description: 打开时装栏
+    usage: /fashion
+permissions:
+  3pfashion.shop:
+    description: 浏览时装并试穿
+    default: true
+  3pfashion.buy:
+    description: 在游戏内确认使用 PlayerPoints 点券购买时装
+    default: true
+  3pfashion.use:
+    description: 打开自己的时装栏
+    default: true
+  3pfashion.admin:
+    description: 查看时装栏、管理模型和实体
+    default: op

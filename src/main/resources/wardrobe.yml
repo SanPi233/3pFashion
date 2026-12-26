@@ -1,0 +1,19 @@
+# 原版箱子，1 至 6 行，位置从左上角 0 开始。最后一格保留给旧槽位取回。
+# 存档按槽位 ID（如 head）保存，调整 position 不会移动物品的归属。
+# accepts 填 models.yml 中的类别，可列多个。只有 off-hand 这个 ID 的武器显示在左手。
+# 可为任意槽位添加 permission，例如 permission: 'myserver.wings'。失去权限后仍能取回。
+enabled: true
+title: '&8时装栏'
+rows: 6
+filler: {material: STAINED_GLASS_PANE, data: 15}
+slots:
+  head:     {position: 13, name: '&e头饰',   material: IRON_HELMET,     accepts: [head]}
+  body:     {position: 20, name: '&e套装',   material: ARMOR_STAND,     accepts: [body]}
+  chest:    {position: 22, name: '&e上装',   material: IRON_CHESTPLATE, accepts: [chest]}
+  back:     {position: 24, name: '&e背饰',   material: ELYTRA,          accepts: [back]}
+  weapon:   {position: 29, name: '&e主手',   material: IRON_SWORD,      accepts: [weapon]}
+  legs:     {position: 31, name: '&e下装',   material: IRON_LEGGINGS,   accepts: [legs]}
+  effect-1: {position: 33, name: '&e特效一', material: BLAZE_POWDER,    accepts: [effect]}
+  off-hand: {position: 38, name: '&e副手',   material: SHIELD,          accepts: [weapon]}
+  feet:     {position: 40, name: '&e鞋子',   material: IRON_BOOTS,      accepts: [feet]}
+  effect-2: {position: 42, name: '&e特效二', material: GLOWSTONE_DUST,  accepts: [effect]}

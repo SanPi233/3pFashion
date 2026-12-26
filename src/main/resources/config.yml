@@ -1,0 +1,26 @@
+# 优先精确读取物品 skin。1.20.5 及以后从 custom_data 读取。可选迁移规则只补充无 skin 的旧物品。
+# 默认目录为 plugins/3pFashion/skin-library，也可指定已有模型库的绝对路径。
+library: 'skin-library'
+scan-ticks: 5
+view-distance: 96
+selection:
+  # 旧版配置没有 wardrobe:* 时会自动将时装栏放在最前，其他来源顺序不变。
+  priority: ['wardrobe:*', 'jw:*', 'head', 'chest', 'legs', 'feet', 'main-hand', 'off-hand', 'api:*']
+  max-effects: 2
+entities:
+  enabled: true
+log:
+  handshake: false
+give:
+  material: PAPER
+  name: '&e时装：%skin%'
+  lore: ['&7模型：%skin%', '&7发放对象：%player%']
+sources:
+  main-hand: true
+  off-hand: true
+  armor: true
+# 可选的 ILOCore 饰品联动。自带时装栏不依赖 JW。
+jw:
+  enabled: true
+  # '*' 表示所有有效 jewelry 槽，也可写 ['spbb:16']。
+  slots: ['*']
