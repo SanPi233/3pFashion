@@ -1,0 +1,17 @@
+# English starter for a new wardrobe. Keep slot IDs stable on existing servers.
+# Positions start at 0. The final cell is reserved for items from retired slots.
+enabled: true
+title: '&8Wardrobe'
+rows: 6
+filler: {material: STAINED_GLASS_PANE, data: 15}
+slots:
+  head:     {position: 13, name: '&eHead',       material: IRON_HELMET,     accepts: [head]}
+  body:     {position: 20, name: '&eOutfit',     material: ARMOR_STAND,     accepts: [body]}
+  chest:    {position: 22, name: '&eChest',      material: IRON_CHESTPLATE, accepts: [chest]}
+  back:     {position: 24, name: '&eBack',       material: ELYTRA,          accepts: [back]}
+  weapon:   {position: 29, name: '&eMain hand',  material: IRON_SWORD,      accepts: [weapon]}
+  legs:     {position: 31, name: '&eLegs',       material: IRON_LEGGINGS,   accepts: [legs]}
+  effect-1: {position: 33, name: '&eEffect 1',   material: BLAZE_POWDER,    accepts: [effect]}
+  off-hand: {position: 38, name: '&eOff hand',   material: SHIELD,          accepts: [weapon]}
+  feet:     {position: 40, name: '&eFeet',       material: IRON_BOOTS,      accepts: [feet]}
+  effect-2: {position: 42, name: '&eEffect 2',   material: GLOWSTONE_DUST,  accepts: [effect]}

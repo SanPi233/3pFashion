@@ -1,0 +1,16 @@
+# 合并进插件的 npc.yml，保留服主已有的其他规则。模型单独放入 skin-library。
+names:
+  'TideKeeper':
+    model: 'TideKeeper'
+    greeting:
+      enabled: true
+      animation: greet
+      enter-distance: 4
+      leave-distance: 6
+      cooldown: 20
+      face-player: true
+      require-line-of-sight: true
+    interaction:
+      right-click: nod
+      goodbye: bow
+npcs: {}

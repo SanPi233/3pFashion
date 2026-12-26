@@ -1,0 +1,10 @@
+# PlayerPoints is optional. Without it only try-on is available.
+enabled: true
+preview-seconds: 30
+public-preview: false
+# Enable only after reviewing the old Unit, item names and amounts.
+import-prices-as-points: false
+items:
+  - {skin: 'AuroraCrown', name: 'Aurora Crown', price: 100}
+  - {skin: 'TideWings', name: 'Tide Wings', price: 120}
+  - {skin: 'CometBlade', name: 'Comet Blade', price: 80}

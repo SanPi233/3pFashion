@@ -1,0 +1,19 @@
+# 使用 PlayerPoints 的 UUID 接口。未接入点券时可试穿，不能购买。
+enabled: true
+preview-seconds: 30
+public-preview: false
+# 旧版的 Unit 未必代表点券。请核对迁移报告及价格后再启用。
+import-prices-as-points: false
+# skin 精确匹配文件名，name 仅作展示。可选 permission 限制浏览和购买。
+# 价格只接受正整数。移除商品会下架，已解锁的玩家仍可通过收藏穿戴。
+# 需要屏蔽某条旧价目时，填对应的 skin 并设 enabled: false。
+items:
+  - skin: 'AuroraCrown'
+    name: '极光王冠'
+    price: 100
+  - skin: 'TideWings'
+    name: '潮汐之翼'
+    price: 120
+  - skin: 'CometBlade'
+    name: '星轨短剑'
+    price: 80
