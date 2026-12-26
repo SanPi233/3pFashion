@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "sanpi.fashion.modern.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "AvatarMixin",
+    "FirstPersonMixin",
+    "PlayerModelMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

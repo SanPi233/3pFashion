@@ -1,0 +1,49 @@
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '6.0.54'
+}
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+}
+repositories { mavenCentral() }
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    minecraft 'net.minecraftforge:forge:1.20.1-47.4.32'
+}
+jar.finalizedBy 'reobfJar'
+jar.manifest.attributes('MixinConfigs': 'threepfashion.forge.mixins.json')
+group = 'sanpi.fashion'
+tasks.named('test') {
+    useJUnit()
+    systemProperty 'java.awt.headless', 'true'
+}
+version = '0.10.0'
+processResources {
+    from('../..') {
+        include 'LICENSE', 'EXCEPTION.md'
+        into 'META-INF'
+    }
+}
+sourceSets {
+    main {
+        java.srcDir '../common/src/main/java'
+        java.srcDir '../../shared/src/main/java'
+    }
+    test.java.srcDir '../common/src/test/java'
+}
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+tasks.register('checkOutfits', JavaExec) {
+    group = 'verification'
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'sanpi.fashion.modern.OutfitCheck'
+    jvmArgs '-Djava.awt.headless=true'
+    doFirst {
+        if (!project.hasProperty('library')) throw new GradleException('Set -Plibrary=/path/to/your/model-directory')
+        args project.property('library')
+        if (project.hasProperty('count')) args project.property('count')
+    }
+}
