@@ -1,0 +1,8 @@
+[{
+  "modid": "threepfashion",
+  "name": "3pFashion",
+  "description": "Server-synced cosmetics for 3pFashion.",
+  "version": "0.10.0",
+  "mcversion": "1.12.2",
+  "clientSideOnly": true
+}]

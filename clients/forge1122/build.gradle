@@ -1,0 +1,56 @@
+buildscript {
+    repositories {
+        if (project.hasProperty('useChinaMirror')) {
+            maven { url 'https://maven.aliyun.com/repository/gradle-plugin' }
+            maven { url 'https://maven.aliyun.com/repository/public' }
+        }
+        mavenLocal()
+        maven { url 'https://maven.minecraftforge.net' }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+    dependencies { classpath 'net.minecraftforge.gradle:ForgeGradle:3.0.197' }
+}
+apply plugin: 'net.minecraftforge.gradle'
+
+group = 'sanpi.fashion'
+version = '0.10.0'
+sourceCompatibility = targetCompatibility = '1.8'
+tasks.withType(JavaCompile) { options.encoding = 'UTF-8' }
+
+minecraft { mappings channel: 'snapshot', version: '20171003-1.12' }
+repositories {
+    if (project.hasProperty('localRepository')) {
+        maven { url = uri(project.property('localRepository')) }
+    }
+    mavenLocal()
+    if (project.hasProperty('useChinaMirror')) {
+        maven { url 'https://maven.aliyun.com/repository/public' }
+        maven { url 'https://maven.aliyun.com/repository/central' }
+    }
+    maven { url 'https://maven.minecraftforge.net' }
+    maven { url 'https://libraries.minecraft.net' }
+    mavenCentral()
+}
+dependencies { minecraft 'net.minecraftforge:forge:1.12.2-14.23.5.2860' }
+sourceSets.main.java.srcDir '../../shared/src/main/java'
+processResources {
+    from('../..') {
+        include 'LICENSE', 'EXCEPTION.md'
+        into 'META-INF'
+    }
+}
+jar {
+    manifest { attributes('ModSide': 'CLIENT') }
+    finalizedBy 'reobfJar'
+}
+
+task checkOutfits(type: JavaExec) {
+    group = 'verification'
+    dependsOn testClasses
+    main = 'sanpi.fashion.client.ClientModelAudit'
+    classpath = sourceSets.test.runtimeClasspath
+    args project.findProperty('library') ?: '../../examples/0.10.0/skin-library'
+    systemProperty 'java.awt.headless', 'true'
+}
+check.dependsOn checkOutfits
