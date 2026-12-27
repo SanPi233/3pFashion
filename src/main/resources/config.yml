@@ -19,8 +19,8 @@ sources:
   main-hand: true
   off-hand: true
   armor: true
-# 可选的 ILOCore 饰品联动。自带时装栏不依赖 JW。
+# 从其他插件的饰品栏读取外观。只使用自带时装栏时可以保留默认值。
 jw:
   enabled: true
-  # '*' 表示所有有效 jewelry 槽，也可写 ['spbb:16']。
+  # '*' 表示所有可用槽位。指定单个槽位时使用 '背包ID:槽位序号'。
   slots: ['*']

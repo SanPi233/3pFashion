@@ -1,39 +1,53 @@
-# 3pFashion 0.10.0
+# 3pFashion
 
-给 Minecraft RPG 服的独立时装栏。玩家可以在原版箱子界面试穿、收藏和搭配时装。服主能给 Citizens 接待员绑定动作，也能从已有模型库导入外观。**服务端装插件，玩家装对应客户端模组。** 不要求 Core3p、龙核或 JW。
+换上新头盔，头上的王冠还在。3pFashion 给 Minecraft 玩家一个独立的时装栏，可以自由搭配头饰、翅膀和武器外观，换装备也能保留喜欢的造型。
 
-[安装与迁移](examples/0.10.0/README.zh-CN.md) · [English guide](examples/0.10.0/en/QUICKSTART.md) · [构建](BUILD.md) · [API](API.md) · [实测范围](TEST_RESULTS_0.10.0.md)
+**服务端安装 Paper 插件，玩家安装对应版本的 Forge 或 Fabric 模组。**
 
-![TideKeeper 在 26.4.1 里招手、点头和鞠躬](evidence/0.10.0/TideKeeper.gif)
+[下载 0.10.0 安装包](https://github.com/SanPi233/3pFashion/releases/download/v0.10.0/3pFashion-0.10.0.zip) · [中文安装指南](examples/0.10.0/README.zh-CN.md) · [English setup](examples/0.10.0/en/QUICKSTART.md) · [版本说明](https://github.com/SanPi233/3pFashion/releases/tag/v0.10.0)
 
-## 先试一件
-
-1. 从 Releases 下载 `3pFashion-0.10.0.zip`。将 `server/plugins/` 的内容合并到空白 Paper 测试服。在客户端安装下表中匹配的加载器及模组。有旧配置先备份再合并。
-2. 输入 `/fashion shop`，左键王冠后按 F5。也可以手上不拿东西，在高版本执行 `/fashion try CometBlade` 直接看短剑。用 `/fashion cancel` 恢复。
-3. 第一次想用实物时，管理员执行 `/fashion give TideWings`。在 `/fashion` 中 Shift + 左键放入，右键切换显示，空光标左键取回。
-
-| Paper | Java | 客户端 |
+| 商城试穿 | 时装栏 | 第一人称 |
 | --- | --- | --- |
-| 1.12.2 #1620 | 8 | Forge 14.23.5.2860 |
-| 1.20.1 #196 | 17 | Forge 47.4.32 |
-| 26.4.1 #91 Beta | 25 | Fabric Loader 0.20.1 + Fabric API 0.170.1+26.4.1 |
+| ![左键试穿极光王冠](evidence/0.10.0/shop.png) | ![王冠、翅膀和短剑一起穿戴](evidence/0.10.0/wardrobe.png) | ![第一人称手持星轨短剑](evidence/0.10.0/first-person.png) |
 
-| 试穿与点券 | 独立时装栏 | 第一人称 |
+## 试穿一套时装
+
+安装包里有极光王冠、潮汐之翼和星轨短剑。装好后输入 `/fashion shop`，左键点王冠，按 F5 看效果。默认只有自己能看到，30 秒后恢复原来的搭配。想提前换回来就输入 `/fashion cancel`。
+
+- **搭配**　输入 `/fashion` 打开时装栏。默认有 10 个位置，头饰、背饰和主副手都能单独更换。右键点格子可以暂时隐藏这一件。
+- **收藏**　服主安装 PlayerPoints 后，玩家可以右键查看价格，确认后用点券解锁。输入 `/fashion owned` 就能从收藏里换上买过的时装。
+- **第一人称**　在 1.20.1 和 26.4.1 上，空着手输入 `/fashion try CometBlade`，就能挥一挥图里的短剑。
+
+## 选对客户端
+
+三个版本共用一个 `3pFashion.jar`。玩家按自己的游戏版本选一行，安装相应的加载器和包里的客户端模组。
+
+| Paper | Java | 玩家端 |
 | --- | --- | --- |
-| ![商城](evidence/0.10.0/shop.png) | ![时装栏](evidence/0.10.0/wardrobe.png) | ![空手试穿短剑](evidence/0.10.0/first-person.png) |
+| 1.12.2 | 8 | Forge 14.23.5.2860 |
+| 1.20.1 | 17 | Forge 47.4.32 |
+| 26.4.1（Beta） | 25 | Fabric Loader 0.20.1 + Fabric API 0.170.1+26.4.1 |
 
-**商城** 默认仅本人预览 30 秒，不需要余额服务。安装 PlayerPoints 后，右键商品并确认可扣点解锁。已解锁的外观能从收藏反复穿戴，不生成可交易的副本。
+## 用自己的模型
 
-**NPC** 在 `npc/` 里附带原创接待员。安装对应版本 Citizens，合并示例规则，创建名为 `TideKeeper` 的人形 NPC。靠近招手、右键点头、离开鞠躬。示例单独启用，不会更改现有 NPC 配置。
+支持 `.armour`、`.dragonarmourers` 和内嵌 PNG 贴图的 `.bbmodel`。已有龙之时装模型的服主可以先跑 `/fashion migrate check`，查看重名、缺失文件和 `skin.yml` 里的识别规则。[查看导入步骤](examples/0.10.0/README.zh-CN.md#从龙之时装导入模型)
 
-**迁移** 支持 `.armour`、`.dragonarmourers` 和含嵌入式 PNG 的 `.bbmodel`。先用 `/fashion migrate check` 核对旧模型、`skin.yml` 和价目。确认后才应用导入层，可通过 `/fashion migrate off` 关闭。旧玩家购买史、旧容器库存和实体个体存档不自动转入。模型会分发给客户端，请确认你有权使用及分发。
+## 给主城放个接待员
+
+装好 Citizens，按[接待员示例](examples/0.10.0/README.zh-CN.md#让-npc-和玩家打招呼)创建 TideKeeper。走近时他会招手，右键点他会点头，走远了他还会鞠躬。
+
+![TideKeeper 向玩家招手、点头和鞠躬](evidence/0.10.0/TideKeeper.gif)
 
 ## English
 
-3pFashion pairs a Paper plugin with a version-specific Forge or Fabric client mod. Install the matching client, open `/fashion shop`, and left-click an item for a private preview. PlayerPoints enables purchases. Citizens enables the optional animated greeter. Both integrations are optional. English menu files and the [setup guide](examples/0.10.0/en/QUICKSTART.md) are included.
+3pFashion gives players a wardrobe separate from their armor slots. Keep your crown on when you change helmets, try on wings, or swing a cosmetic sword in first person. Install the Paper plugin on the server and the matching Forge or Fabric mod on each player's client.
 
-## 许可与反馈
+[Download 0.10.0](https://github.com/SanPi233/3pFashion/releases/download/v0.10.0/3pFashion-0.10.0.zip) and follow the [English setup guide](examples/0.10.0/en/QUICKSTART.md) to switch the menus to English. Open `/fashion shop` and left-click the Aurora Crown to try it on. Add PlayerPoints for purchases or Citizens for the animated greeter.
 
-自有代码与原创示例使用 [GNU GPL v3 only](LICENSE)，另有 [Minecraft、加载器和插件 API 对接许可](EXCEPTION.md)。游戏、第三方依赖及服主另行提供的素材适用各自许可。本项目与 Mojang、Microsoft 及上述插件作者均无官方隶属关系。
+## 开发和反馈
 
-反馈请提供服务端构建号、客户端加载器版本、操作步骤和预期效果。请遮去连接信息、玩家标识和私人数据，仅上传可以公开的最小复现模型。
+[从源码构建](BUILD.md) · [插件 API](API.md) · [测试记录](TEST_RESULTS_0.10.0.md) · [反馈问题](https://github.com/SanPi233/3pFashion/issues)
+
+反馈时请附上游戏版本、服务端构建号、客户端加载器版本和复现步骤。日志请隐去玩家信息和服务器地址。
+
+项目代码和随包原创示例采用 [GPL-3.0-only](LICENSE)，另有 [Minecraft、加载器和插件 API 对接许可](EXCEPTION.md)。第三方软件和模型遵循各自的许可。本项目与 Mojang、Microsoft 及上述插件作者均无官方隶属关系。
